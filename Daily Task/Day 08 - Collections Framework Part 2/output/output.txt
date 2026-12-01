@@ -1,0 +1,54 @@
+HASHMAP LOOKUP (ID 103)
+ID=103, Name=Charan, Dept=Front Desk, Salary=Rs.48000
+
+LINKEDHASHMAP INSERTION ORDER
+104 -> Anu
+101 -> Bala
+103 -> Charan
+102 -> Divya
+105 -> Esha
+106 -> Farhan
+
+DEPARTMENT FREQUENCY
+Housekeeping = 2
+Front Desk = 2
+Admin = 2
+
+TREEMAP DEPARTMENT REPORT
+Admin -> [Bala, Esha]
+Front Desk -> [Anu, Charan]
+Housekeeping -> [Divya, Farhan]
+
+COMPARABLE - EMPLOYEES BY ID
+ID=101, Name=Bala, Dept=Admin, Salary=Rs.65000
+ID=102, Name=Divya, Dept=Housekeeping, Salary=Rs.39000
+ID=103, Name=Charan, Dept=Front Desk, Salary=Rs.48000
+ID=104, Name=Anu, Dept=Front Desk, Salary=Rs.42000
+ID=105, Name=Esha, Dept=Admin, Salary=Rs.72000
+ID=106, Name=Farhan, Dept=Housekeeping, Salary=Rs.41000
+
+TOP 5 SALARIES
+ID=105, Name=Esha, Dept=Admin, Salary=Rs.72000
+ID=101, Name=Bala, Dept=Admin, Salary=Rs.65000
+ID=103, Name=Charan, Dept=Front Desk, Salary=Rs.48000
+ID=104, Name=Anu, Dept=Front Desk, Salary=Rs.42000
+ID=106, Name=Farhan, Dept=Housekeeping, Salary=Rs.41000
+
+SORTED BY DEPARTMENT, THEN SALARY DESC
+ID=105, Name=Esha, Dept=Admin, Salary=Rs.72000
+ID=101, Name=Bala, Dept=Admin, Salary=Rs.65000
+ID=103, Name=Charan, Dept=Front Desk, Salary=Rs.48000
+ID=104, Name=Anu, Dept=Front Desk, Salary=Rs.42000
+ID=106, Name=Farhan, Dept=Housekeeping, Salary=Rs.41000
+ID=102, Name=Divya, Dept=Housekeeping, Salary=Rs.39000
+
+EQUALS/HASHCODE CONTRACT (CORRECT)
+first.equals(sameId) = true
+same hashCode = true
+HashSet contains sameId = true
+
+MISSING HASHCODE BUG DEMO (INCORRECT CLASS)
+broken1.equals(broken2) = true
+HashSet contains equal object = false
+Explanation: equals() says true, but inherited identity-based hashCode() can place the objects in different hash buckets.
+Fix: override hashCode() using the same fields used by equals().
