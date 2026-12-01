@@ -1,0 +1,57 @@
+DAY-10 MEMORY MANAGEMENT – LOCAL EXPERIMENT RESULTS
+Environment: OpenJDK 21.0.12.1, local execution in the current workspace.
+Important: stack depths and timings are environment-dependent; rerun on your machine and record your own values.
+
+===== STACK (-Xss256k) =====
+COMMAND: java -Xss256k -cp out MemoryManagementLab stack
+EXIT CODE: 0
+STACK OVERFLOW EXPERIMENT
+Caught StackOverflowError as expected.
+Deepest entered recursion frame: 1213
+The JVM stack was exhausted by recursive method frames.
+
+===== STACK (-Xss1m) =====
+COMMAND: java -Xss1m -cp out MemoryManagementLab stack
+EXIT CODE: 0
+STACK OVERFLOW EXPERIMENT
+Caught StackOverflowError as expected.
+Deepest entered recursion frame: 12948
+The JVM stack was exhausted by recursive method frames.
+
+===== HEAP (-Xmx64m) =====
+COMMAND: java -Xmx64m -cp out MemoryManagementLab heap
+EXIT CODE: 0
+HEAP EXHAUSTION EXPERIMENT
+Caught OutOfMemoryError as expected.
+Successfully retained approximately 30 MiB of byte arrays before exhaustion.
+The JVM heap limit was supplied with -Xmx64m.
+
+===== STRING TIMING =====
+COMMAND: java -cp out MemoryManagementLab strings
+EXIT CODE: 0
+STRING CONCATENATION EXPERIMENT
+String +=       : 395.759 ms
+StringBuilder   : 0.787 ms
+Timings vary by machine/JVM; compare repeated runs, not one result.
+
+===== GC LOG =====
+COMMAND: java -Xlog:gc -cp out MemoryManagementLab gc
+EXIT CODE: 0
+[0.003s][info][gc] Using G1
+GC LOGGING EXPERIMENT
+[0.028s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 9M->8M(66M) 2.155ms
+[0.029s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 10M->8M(66M) 0.739ms
+[0.030s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 15M->9M(66M) 1.108ms
+[0.040s][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 46M->14M(66M) 2.213ms
+[0.043s][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 47M->10M(198M) 0.668ms
+Created and released short-lived objects.
+Inspect the JVM GC log lines printed by -Xlog:gc.
+
+===== INTEGER CACHE =====
+COMMAND: java -cp out MemoryManagementLab integer-cache
+EXIT CODE: 0
+INTEGER CACHE EXPERIMENT
+127: a == b      -> true
+128: a == b      -> false
+128: a.equals(b) -> true
+Use equals() for wrapper value comparison, not ==.
