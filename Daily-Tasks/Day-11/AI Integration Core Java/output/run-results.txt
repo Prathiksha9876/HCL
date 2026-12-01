@@ -1,0 +1,4 @@
+Student found: Student{id='S-101', name='Anu', enrolledCourses=[Java, SQL]}
+Guest found: GuestProfile[guestId=G-501, displayName=Guest One, email=guest@example.com]
+FR7 invoice: subtotal=13500.00, tax=1620.00, total=15120.00
+FR8 report: occupancy=75.00%, ADR=2000.00
