@@ -86,6 +86,6 @@ public class SubscriptionCalculator {
         System.out.println("IST: " + istTime);
         System.out.println("UTC: " + utcTime);
         System.out.println("Time difference: "
-                + Duration.between(utcTime, istTime).toHours() + " hours");
+                + Duration.between(utcTime.toLocalDateTime(), istTime.toLocalDateTime()).toHours() + " hours");
     }
 }
