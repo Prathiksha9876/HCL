@@ -1,6 +1,0 @@
-Courses: [Java, SQL, Spring]
-Student names: {101=Anu, 102=Bala, 103=Charan}
-First course: Java
-Student 102: Bala
-Modification blocked: List.of() creates an unmodifiable list.
-Modification blocked: Map.of() creates an unmodifiable map.

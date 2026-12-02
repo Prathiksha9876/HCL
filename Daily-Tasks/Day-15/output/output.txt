@@ -1,0 +1,25 @@
+=== Immutable Collections ===
+Courses: [Java, SQL, Spring]
+Students: {101=Anu, 102=Bala, 103=Charan}
+First course: Java
+Student 102: Bala
+List modification blocked: unmodifiable list.
+Map modification blocked: unmodifiable map.
+
+=== Modern String Methods ===
+Original: [  Java Modern APIs  ]
+strip(): [Java Modern APIs]
+isBlank(): true
+repeat(): Hi! Hi! Hi! 
+lines():
+- Java
+- Collections
+- Streams
+formatted(): Java version 21
+
+=== Stream Pipeline ===
+Original names: [Anu, Bala, Arun, Divya, Asha]
+Names starting with A (uppercase, sorted): [ANU, ARUN, ASHA]
+Number of matching names: 3
+Validation - all names uppercase: true
+Validation - results sorted: true

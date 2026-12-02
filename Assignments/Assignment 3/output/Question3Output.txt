@@ -1,5 +1,0 @@
-Original names: [Anu, Bala, Arun, Divya, Asha]
-Names starting with A (uppercase, sorted): [ANU, ARUN, ASHA]
-Number of matching names: 3
-Validation - all names uppercase: true
-Validation - results sorted: true
