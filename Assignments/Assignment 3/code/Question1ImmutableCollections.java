@@ -11,7 +11,7 @@ public class Question1ImmutableCollections {
         );
 
         System.out.println("Courses: " + courses);
-        System.out.println("Student names: " + studentNames);
+        System.out.println("Student names: " + new java.util.TreeMap<>(studentNames));
         System.out.println("First course: " + courses.get(0));
         System.out.println("Student 102: " + studentNames.get(102));
 
