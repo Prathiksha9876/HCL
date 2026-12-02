@@ -1,0 +1,9 @@
+Original: [  Java Modern APIs  ]
+strip(): [Java Modern APIs]
+isBlank(): true
+repeat(): Hi! Hi! Hi!
+lines():
+- Java
+- Collections
+- Streams
+formatted(): Java version 21
