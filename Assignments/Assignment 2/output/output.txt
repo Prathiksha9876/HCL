@@ -1,0 +1,23 @@
+STUDENT PERFORMANCE REPORT
+--------------------------
+Total students : 10
+Passed students: 7
+Highest mark   : 91
+Average mark   : 59.50
+
+Student search (ID 105): Esha (91 marks)
+
+GRADE DETAILS
+-------------
+ID: 101 | Name: Arun    | Marks: 85 | Grade: B
+ID: 102 | Name: Bala    | Marks: 42 | Grade: F
+ID: 103 | Name: Charan  | Marks: 67 | Grade: D
+ID: 104 | Name: Divya   | Marks: 38 | Grade: F
+ID: 105 | Name: Esha    | Marks: 91 | Grade: A
+ID: 106 | Name: Farhan  | Marks: 50 | Grade: E
+ID: 107 | Name: Gokul   | Marks: 73 | Grade: C
+ID: 108 | Name: Hema    | Marks: 29 | Grade: F
+ID: 109 | Name: Ishaan  | Marks: 56 | Grade: E
+ID: 110 | Name: Janani  | Marks: 64 | Grade: D
+
+Missing student search: No student found with ID 999
