@@ -9,28 +9,19 @@ class Student {
     private final String name;
     private final int marks;
 
-    public Student(int studentId, String name, int marks) {
+    Student(int studentId, String name, int marks) {
         this.studentId = studentId;
         this.name = name;
         this.marks = marks;
     }
 
-    public int getStudentId() {
-        return studentId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getMarks() {
-        return marks;
-    }
+    int getStudentId() { return studentId; }
+    String getName() { return name; }
+    int getMarks() { return marks; }
 }
 
-public class StudentFilter {
+public class Question2FunctionalInterfaces {
     public static void main(String[] args) {
-        // Store ten students in a collection.
         List<Student> students = Arrays.asList(
             new Student(101, "Arun", 85),
             new Student(102, "Bala", 42),
@@ -44,23 +35,19 @@ public class StudentFilter {
             new Student(110, "Janani", 64)
         );
 
-        // Predicate checks whether a student has passed.
-        Predicate<Student> passedStudent =
-            student -> student.getMarks() >= 50;
+        Predicate<Student> passed = student -> student.getMarks() >= 50;
 
-        // Function converts a Student object into display text.
-        Function<Student, String> studentToString =
-            student -> "ID: " + student.getStudentId()
+        Function<Student, String> toDisplayString = student ->
+            "ID: " + student.getStudentId()
                 + " | Name: " + student.getName()
                 + " | Marks: " + student.getMarks();
 
-        // Consumer prints each display string.
         Consumer<String> printer = System.out::println;
 
         System.out.println("Students who scored 50 or above:");
         students.stream()
-            .filter(passedStudent)
-            .map(studentToString)
+            .filter(passed)
+            .map(toDisplayString)
             .forEach(printer);
     }
 }

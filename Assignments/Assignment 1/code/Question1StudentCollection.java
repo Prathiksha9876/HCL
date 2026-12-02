@@ -1,0 +1,44 @@
+import java.util.Arrays;
+import java.util.List;
+
+class Student {
+    private final int studentId;
+    private final String name;
+    private final int marks;
+
+    Student(int studentId, String name, int marks) {
+        this.studentId = studentId;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    int getStudentId() { return studentId; }
+    String getName() { return name; }
+    int getMarks() { return marks; }
+
+    @Override
+    public String toString() {
+        return "ID: " + studentId + " | Name: " + name + " | Marks: " + marks;
+    }
+}
+
+public class Question1StudentCollection {
+    public static void main(String[] args) {
+        List<Student> students = Arrays.asList(
+            new Student(101, "Arun", 85),
+            new Student(102, "Bala", 42),
+            new Student(103, "Charan", 67),
+            new Student(104, "Divya", 38),
+            new Student(105, "Esha", 91),
+            new Student(106, "Farhan", 50),
+            new Student(107, "Gokul", 73),
+            new Student(108, "Hema", 29),
+            new Student(109, "Ishaan", 56),
+            new Student(110, "Janani", 64)
+        );
+
+        System.out.println("Student Details");
+        students.forEach(System.out::println);
+        System.out.println("Total students: " + students.size());
+    }
+}

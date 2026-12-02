@@ -1,0 +1,12 @@
+Student Details
+ID: 101 | Name: Arun | Marks: 85
+ID: 102 | Name: Bala | Marks: 42
+ID: 103 | Name: Charan | Marks: 67
+ID: 104 | Name: Divya | Marks: 38
+ID: 105 | Name: Esha | Marks: 91
+ID: 106 | Name: Farhan | Marks: 50
+ID: 107 | Name: Gokul | Marks: 73
+ID: 108 | Name: Hema | Marks: 29
+ID: 109 | Name: Ishaan | Marks: 56
+ID: 110 | Name: Janani | Marks: 64
+Total students: 10

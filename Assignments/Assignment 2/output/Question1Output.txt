@@ -1,0 +1,4 @@
+Total students: 10
+Passed students: 7
+Highest mark: 91
+Average mark: 59.50
