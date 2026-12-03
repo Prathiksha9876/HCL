@@ -1,0 +1,12 @@
+STUDENT RECORD APPLICATION
+------------------------------------
+ID       NAME                MARKS
+101      Ananya              87.50
+102      Rahul               91.00
+103      Meera               78.50
+
+Enter student ID to search: 102
+
+Student found:
+ID       NAME                MARKS
+102      Rahul               91.00
