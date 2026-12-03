@@ -33,4 +33,3 @@ git status
 git branch --all
 git log --oneline --graph --all
 
-Note: This file documents the expected practical stages. Run code/GitFundamentalsPractice.ps1 in PowerShell to generate the actual terminal output on your computer. The script prints the real commit graph and final status for that run.
