@@ -1,0 +1,5 @@
+Payment Method: UPI
+UPI payment successful: Rs. 1500.0
+
+Payment Method: Card
+Card payment successful: Rs. 2500.0

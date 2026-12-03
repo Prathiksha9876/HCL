@@ -1,0 +1,9 @@
+Customer: Asha
+Expiry date: 01 Dec 2026
+Days remaining: 0
+Grace period ends: 06 Dec 2026
+Days until grace ends: 5
+Missing lookup fallback: Unknown customer
+IST: 2026-12-01T10:30+05:30[Asia/Kolkata]
+UTC: 2026-12-01T05:00Z[UTC]
+Time difference: 5 hours

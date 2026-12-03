@@ -1,0 +1,6 @@
+=== HCL Hackathon ===
+Java Version: 21.0.12.1
+Operating System: Linux
+OS Architecture: amd64
+Available Processors: 3
+Maximum JVM Memory: 1024 MB

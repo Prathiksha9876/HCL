@@ -1,0 +1,6 @@
+Initial Balance: Rs. 5000.0
+After Deposit: Rs. 6000.0
+After Withdrawal: Rs. 4000.0
+Same Account? true
+Same Hash Code? true
+Total Accounts: 2

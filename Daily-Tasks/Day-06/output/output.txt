@@ -1,0 +1,15 @@
+Requested: 2
+Order successful: 2
+AUDIT: Order attempt completed.
+
+Requested: 10
+AUDIT: Order attempt completed.
+Error: Order failed.
+Cause: Not enough stock. Available: 3
+
+Requested: -1
+AUDIT: Order attempt completed.
+Error: Order failed.
+Cause: Quantity must be positive.
+
+Remaining stock: 3

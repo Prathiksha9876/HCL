@@ -1,0 +1,28 @@
+=== BOOK CATALOGUE ===
+[Java Basics, Python Programming, Data Structures, Java Basics]
+
+=== UNIQUE BOOKS ===
+[Java Basics, Python Programming, Data Structures]
+
+=== NORMAL WAITLIST ===
+[Arun, Bala, Chitra]
+Next person: Arun
+
+=== PRIORITY REQUESTS ===
+Faculty: Kumar
+Faculty: Priya
+Student: Arun
+Student: Bala
+
+=== AFTER REMOVING OVERDUE ===
+[Java Basics, Data Structures]
+
+=== PERFORMANCE COMPARISON ===
+ArrayList front insertion: [varies] ns
+LinkedList front insertion: [varies] ns
+ArrayList get(i) loop: [varies] ns
+LinkedList get(i) loop: [varies] ns
+ArrayList sum: 199990000
+LinkedList sum: 199990000
+
+Note: Performance timings vary by machine and execution conditions; run the program to see your timings.

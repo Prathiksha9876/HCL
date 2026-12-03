@@ -1,0 +1,17 @@
+Orders analysed: 1000
+
+Revenue by category:
+Books: ₹3745.71
+Electronics: ₹3724.29
+Home: ₹3725.00
+
+Top 3 customers:
+Bala = ₹2249.00
+Eshan = ₹2243.50
+Divya = ₹2239.50
+
+Status partition: completed=334, other=666
+
+Average basket size: 3.00 items
+
+Distinct products: Bottle, Clean Code, Java Book, Keyboard, Lamp, Mouse

@@ -1,0 +1,30 @@
+===== MONTHLY USAGE =====
+Month 1: 120
+Month 2: 150
+Month 3: 135
+Month 4: 160
+Month 5: 180
+Month 6: 175
+Month 7: 190
+Month 8: 200
+Month 9: 185
+Month 10: 210
+Month 11: 220
+Month 12: 240
+
+===== ANNUAL SUMMARY =====
+Total Usage: 2165
+Average Usage: 180.41666666666666
+Maximum Usage: 240
+Minimum Usage: 120
+Usage Grade: B
+
+===== OVERFLOW CHECK =====
+Integer Maximum: 2147483647
+Integer after adding 1: -2147483648
+Long after adding 1: 2147483648
+
+===== THREE HOUSE USAGE =====
+House 1 Total: 460
+House 2 Total: 605
+House 3 Total: 390
