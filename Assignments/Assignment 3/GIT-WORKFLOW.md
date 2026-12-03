@@ -22,24 +22,46 @@ cd HCL
 
 ## 2. Feature branch workflow
 
+The application already supports searching by student ID. Use a feature branch to add an average-marks summary as a small enhancement.
+
 Create a feature branch:
 
 ```bash
-git switch -c feature/student-search
+git switch -c feature/student-average
 ```
 
-Open `Assignments/Assignment 3/code/StudentRecordApp.java` and add or update the student-search functionality. Then stage and commit the change:
+Open `Assignments/Assignment 3/code/StudentRecordApp.java` and make these two changes:
+
+1. Add this getter inside the `Student` class:
+
+```java
+double getMarks() {
+    return marks;
+}
+```
+
+2. Immediately after the loop that displays all students, calculate and print the average:
+
+```java
+double averageMarks = students.stream()
+        .mapToDouble(Student::getMarks)
+        .average()
+        .orElse(0.0);
+System.out.printf("Average marks: %.2f%n", averageMarks);
+```
+
+Stage and commit the change:
 
 ```bash
 git add "Assignments/Assignment 3/code/StudentRecordApp.java"
-git commit -m "Add student search feature"
+git commit -m "Add student average marks feature"
 ```
 
 Merge the feature branch into main:
 
 ```bash
 git switch main
-git merge --no-ff feature/student-search -m "Merge student search feature"
+git merge --no-ff feature/student-average -m "Merge student average feature"
 git log --oneline --graph --all
 ```
 
