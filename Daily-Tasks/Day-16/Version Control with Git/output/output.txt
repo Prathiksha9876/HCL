@@ -1,21 +1,15 @@
 DAY-16 — VERSION CONTROL WITH GIT
-Sample practical output
 
-The PowerShell practice script creates an isolated repository under the Windows temporary folder.
-
-Expected stages:
-1. Initialize repository on main.
-2. Commit README.md.
-3. Create feature/profile and commit profile.txt.
+1. Initialize a Git repository.
+2. Add and commit README.md.
+3. Create feature/profile branch and commit profile.txt.
 4. Merge feature/profile into main.
-5. Add and commit Java/Maven .gitignore rules.
-6. Create feature/update-email and feature/update-contact.
-7. Merge the first branch successfully.
-8. Attempt the second merge and receive a content conflict in contact.txt.
-9. Resolve the conflict, stage the file, and create a merge-resolution commit.
-10. Display the commit graph and final clean working-tree status.
+5. Create a Java/Maven .gitignore.
+6. Create two branches and modify the same line.
+7. Reproduce and resolve the merge conflict.
+8. Inspect repository history and status.
 
-Representative Git conflict markers before resolution:
+Merge conflict before resolution:
 
 <<<<<<< HEAD
 Contact: student@gmail.com
@@ -23,13 +17,12 @@ Contact: student@gmail.com
 Contact: student@outlook.com
 >>>>>>> feature/update-contact
 
-Resolved contact.txt content:
+Resolved content:
 
 Contact: student@gmail.com (alternate: student@outlook.com)
 
-Verification commands:
+Commands used to verify the workflow:
 
 git status
 git branch --all
 git log --oneline --graph --all
-
