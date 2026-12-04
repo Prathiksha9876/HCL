@@ -89,13 +89,14 @@ try {
 
     Write-Host ""
     Write-Host "=== 6. Resolve the conflict ==="
-    @'
+    $resolvedSource = @'
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to Java with Maven and Git");
     }
 }
-'@ | ForEach-Object { [System.IO.File]::WriteAllText($mainFile, $_ + "`r`n", [System.Text.UTF8Encoding]::new($false)) }
+'@
+    [System.IO.File]::WriteAllText($mainFile, $resolvedSource + "`r`n", [System.Text.UTF8Encoding]::new($false))
     Invoke-Git @("add", $mainFile)
     Invoke-Git @("commit", "-m", "Resolve welcome message merge conflict")
 
