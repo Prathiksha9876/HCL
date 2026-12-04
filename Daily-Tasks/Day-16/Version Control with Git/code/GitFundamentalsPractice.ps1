@@ -46,7 +46,7 @@ try {
     $mainFile = "src/main/java/Main.java"
     $source = Get-Content -Path $mainFile -Raw
     $source = $source.Replace("Welcome to Java", "Welcome to Maven Project")
-    Set-Content -Path $mainFile -Value $source
+    [System.IO.File]::WriteAllText($mainFile, $source, [System.Text.UTF8Encoding]::new($false))
     Invoke-Git @("diff", "--", $mainFile)
     Invoke-Git @("add", $mainFile)
     Invoke-Git @("commit", "-m", "Update welcome message for Maven branch")
@@ -95,7 +95,7 @@ public class Main {
         System.out.println("Welcome to Java with Maven and Git");
     }
 }
-'@ | Set-Content -Path $mainFile
+'@ | ForEach-Object { [System.IO.File]::WriteAllText($mainFile, $_ + "`r`n", [System.Text.UTF8Encoding]::new($false)) }
     Invoke-Git @("add", $mainFile)
     Invoke-Git @("commit", "-m", "Resolve welcome message merge conflict")
 
