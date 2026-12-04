@@ -1,12 +1,5 @@
 # Assignment 4 — Maven, IDE, and Debugging
 
-## Student Details
-
-- **Student Name:** ____________________
-- **Student ID:** ____________________
-- **Training / Batch:** HCL
-- **Assignment:** 04 — Maven, IDE, and Debugging
-
 ## Problem Statement
 
 Create a Java project using Maven and its standard directory structure. Add an external dependency, execute Maven build phases, debug a program containing a logical defect, and analyse a Java stack trace.
