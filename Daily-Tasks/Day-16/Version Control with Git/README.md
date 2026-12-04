@@ -1,69 +1,78 @@
 # Day-16 — Version Control with Git
 
 ## Learning outcome
-Track source-code changes, collaborate safely, and maintain a recoverable project history.
+Use Git ignore rules, branches, merge conflict resolution, and commit history inspection in a Java Maven project.
 
-## Topics covered
-- **Repository:** A repository stores project files and their version history. \`git init\` creates a local repository; \`git clone\` copies an existing repository.
-- **Working tree and staging area:** The working tree contains edited files. The staging area contains changes selected for the next commit.
-- **Commit:** A commit records a snapshot in history.
-- **Basic commands:** \`git add\` stages changes; \`git commit\` records them; \`git push\` sends local commits to a remote; \`git pull\` fetches and integrates remote changes.
-- **.gitignore:** Excludes generated files, build folders, IDE settings, and local secrets from version control.
-- **Branches:** Allow work to proceed independently. Merge combines histories; rebase replays commits on a new base and rewrites commit identities.
-- **Merge conflicts:** Inspect conflict markers, decide the intended result, test, then stage and commit.
-- **SSH authentication:** Uses a key pair. Keep the private key private and add only the public key to the hosting service.
+## Practical objectives
+1. Create a `.gitignore` for a Java Maven project.
+2. Create two branches that edit the same line in `Main.java`, then resolve the merge conflict.
+3. Inspect the commit history with `git log --oneline --graph`.
 
-## Instructor demonstration
-\`\`\`bash
-git init student-app
-cd student-app
-echo "# Student App" > README.md
-git add README.md
-git commit -m "Add project README"
-git switch -c feature/profile
-echo "Student profile feature" > profile.txt
-git add profile.txt
-git commit -m "Add profile feature"
-git switch main
-git merge feature/profile
-git remote add origin <repository-url>
-git push -u origin main
-\`\`\`
+## Project structure
+```text
+code/
+├── GitFundamentalsPractice.ps1
+└── JavaMavenProject/
+    ├── .gitignore
+    ├── pom.xml
+    └── src/
+        └── main/
+            └── java/
+                └── Main.java
+output/
+└── output.txt
+```
 
-## Practical files
-- \`code/GitFundamentalsPractice.ps1\` — PowerShell practice script for Windows. It creates a separate practice repository, demonstrates commits and branches, creates and resolves a merge conflict, and displays the commit graph.
-- \`code/JavaMaven.gitignore\` — Ignore rules suitable for a Java/Maven project.
-- \`output/output.txt\` — Practical stages, conflict example, and verification commands.
+## 1. Java Maven project and .gitignore
+The `JavaMavenProject` folder is a standard Maven project. Its `.gitignore` excludes generated build output such as `target/`, compiled `.class` files, IDE metadata, logs, temporary files, and local environment files.
 
-## Run the practice script
-Open PowerShell or the VS Code terminal and run:
+Useful commands:
+```bash
+git check-ignore -v target/generated-file.txt
+git status --short --ignored
+```
 
-\`\`\`powershell
-cd "Daily-Tasks/Day-16/Version Control with Git/code"
-powershell -ExecutionPolicy Bypass -File .\\GitFundamentalsPractice.ps1
-\`\`\`
+- `git check-ignore -v` shows which ignore rule matches a file.
+- `git status --short --ignored` displays tracked changes, untracked files, and ignored files. An ignored folder appears with the `!!` marker.
 
-The script creates a uniquely named practice repository in your Windows temporary folder. It does not modify your HCL repository.
+## 2. Create branches and resolve a merge conflict
+The practice script creates two branches from the same starting commit:
+- `feature/maven-welcome` changes the welcome message to `Welcome to Maven Project`.
+- `feature/git-welcome` changes that same line to `Welcome to Git Practical`.
 
-## Student lab exercises
-1. Create a \`.gitignore\` for a Java Maven project.
-2. Make two branches edit the same line and resolve the conflict.
-3. Use \`git log --oneline --graph\` to inspect the history.
+The first branch is merged into `main`. Merging the second branch then produces a content conflict because both branches changed the same line differently.
 
-## Quick knowledge check
-1. What is the difference between the working tree and staging area?
-2. When would you use a branch?
-3. How does merge differ from rebase?
-4. Why must secrets never be committed?
+To resolve it, the script replaces the conflict markers with the agreed line:
+```java
+System.out.println("Welcome to Java with Maven and Git");
+```
 
-## Useful commands
-\`\`\`bash
-git status
-git branch
+It then stages the resolved file and commits the merge resolution.
+
+## 3. Inspect Git history
+The script runs:
+```bash
 git log --oneline --graph --all
-git remote -v
-git push
-git pull
-\`\`\`
+```
 
-**Note:** The PowerShell script demonstrates the local Git workflow in an isolated practice repository. To push or pull the HCL project itself, use the configured \`origin\` remote from the HCL repository root.
+- `--oneline` shows each commit in a compact format.
+- `--graph` draws the branch and merge structure.
+- `--all` includes commits reachable from all local branches.
+
+## Run the practical (Windows PowerShell)
+Open PowerShell in the `code` folder and run:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\GitFundamentalsPractice.ps1
+```
+
+The script creates an isolated practice repository in the Windows temporary directory. It does not modify the HCL repository or your existing project files. It also records the terminal session in `output/output.txt`, replacing the previous run's output.
+
+## Output
+See [output/output.txt](output/output.txt) for the terminal output from an actual Git run, including the ignored-file check, branch changes, merge conflict, resolution, commit graph, and final clean status.
+
+## Key takeaways
+- `.gitignore` prevents selected generated and local files from being included in normal Git staging.
+- Branches let changes develop independently.
+- A merge conflict occurs when Git cannot automatically combine competing changes.
+- Resolve conflicts by editing the affected file, removing conflict markers, testing the result, staging it, and completing the merge.
+- `git log --oneline --graph --all` makes branch and merge history easier to understand.

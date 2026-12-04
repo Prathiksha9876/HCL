@@ -1,28 +1,108 @@
 DAY-16 — VERSION CONTROL WITH GIT
+Actual Git terminal output from an isolated practice repository
 
-1. Initialize a Git repository.
-2. Add and commit README.md.
-3. Create feature/profile branch and commit profile.txt.
-4. Merge feature/profile into main.
-5. Create a Java/Maven .gitignore.
-6. Create two branches and modify the same line.
-7. Reproduce and resolve the merge conflict.
-8. Inspect repository history and status.
+=== 1. Check Java Maven .gitignore ===
+.gitignore:2:/target/	target/generated-file.txt
 
-Merge conflict before resolution:
+Git status including ignored files:
+?? .gitignore
+?? pom.xml
+?? src/
+!! target/
 
+=== 2. Initial commit ===
+[main (root-commit) d549115] Create Java Maven project with ignore rules
+ 3 files changed, 44 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/Main.java
+
+=== 3. Create first branch and edit Main.java ===
+Switched to a new branch 'feature/maven-welcome'
+diff --git a/src/main/java/Main.java b/src/main/java/Main.java
+index f8e519d..44f4d92 100644
+--- a/src/main/java/Main.java
++++ b/src/main/java/Main.java
+@@ -1,5 +1,5 @@
+ public class Main {
+     public static void main(String[] args) {
+-        System.out.println("Welcome to Java");
++        System.out.println("Welcome to Maven Project");
+     }
+ }
+[feature/maven-welcome 40f8d7f] Update welcome message for Maven branch
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+=== 4. Create second branch from main and edit the same line ===
+Switched to branch 'main'
+Switched to a new branch 'feature/git-welcome'
+diff --git a/src/main/java/Main.java b/src/main/java/Main.java
+index f8e519d..0566ac4 100644
+--- a/src/main/java/Main.java
++++ b/src/main/java/Main.java
+@@ -1,5 +1,5 @@
+ public class Main {
+     public static void main(String[] args) {
+-        System.out.println("Welcome to Java");
++        System.out.println("Welcome to Git Practical");
+     }
+ }
+[feature/git-welcome b0e6fa3] Update welcome message for Git branch
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Branches before merge:
+* feature/git-welcome
+  feature/maven-welcome
+  main
+
+=== 5. Merge first branch into main ===
+Switched to branch 'main'
+Merge made by the 'ort' strategy.
+ src/main/java/Main.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+=== 6. Merge second branch and reproduce conflict ===
+Auto-merging src/main/java/Main.java
+CONFLICT (content): Merge conflict in src/main/java/Main.java
+Automatic merge failed; fix conflicts and then commit the result.
+Merge exit code: 1 (1 means a conflict stopped the merge)
+
+Conflict status:
+UU src/main/java/Main.java
+
+Conflict markers in Main.java:
+public class Main {
+    public static void main(String[] args) {
 <<<<<<< HEAD
-Contact: student@gmail.com
+        System.out.println("Welcome to Maven Project");
 =======
-Contact: student@outlook.com
->>>>>>> feature/update-contact
+        System.out.println("Welcome to Git Practical");
+>>>>>>> feature/git-welcome
+    }
+}
 
-Resolved content:
+=== 7. Resolve the conflict ===
+[main 1abd193] Resolve welcome message merge conflict
 
-Contact: student@gmail.com (alternate: student@outlook.com)
+Resolved Java source:
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Welcome to Java with Maven and Git");
+    }
+}
 
-Commands used to verify the workflow:
+=== 8. Inspect commit history ===
+*   1abd193 Resolve welcome message merge conflict
+|\
+| * b0e6fa3 Update welcome message for Git branch
+* |   5abfa85 Merge Maven welcome branch
+|\ \  
+| |/  
+|/|   
+| * 40f8d7f Update welcome message for Maven branch
+|/  
+* d549115 Create Java Maven project with ignore rules
 
-git status
-git branch --all
-git log --oneline --graph --all
+=== 9. Final repository status ===
+On branch main
+nothing to commit, working tree clean
