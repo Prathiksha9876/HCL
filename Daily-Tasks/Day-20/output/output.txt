@@ -1,0 +1,25 @@
+DAY 20 – EXPECTED OUTPUT
+
+Query:
+SELECT s.student_name, c.course_name
+FROM Student AS s
+INNER JOIN Enrollment AS e
+    ON s.student_id = e.student_id
+INNER JOIN Course AS c
+    ON e.course_id = c.course_id
+ORDER BY s.student_id, c.course_id;
+
++--------------+---------------------+
+| student_name | course_name         |
++--------------+---------------------+
+| Rahul        | Java Full Stack     |
+| Rahul        | SQL Fundamentals    |
+| Priya        | Python Programming  |
+| Arun         | Java Full Stack     |
++--------------+---------------------+
+
+Explanation:
+- Rahul appears twice because he enrolled in two courses.
+- The first ON condition matches each enrollment to its student.
+- The second ON condition matches each enrollment to its course.
+- INNER JOIN excludes rows that do not have matching records.
