@@ -1,0 +1,32 @@
+Assignment 5 - Question 6: Expected Output
+Database: hcl_assignment5_transaction_test
+Table: TransactionDemo (InnoDB)
+
+1. Initial value
++---------------+-----------+--------------+-------+
+| stage         | record_id | student_name | marks |
++---------------+-----------+--------------+-------+
+| Initial value | 1         | Test Student | 70    |
++---------------+-----------+--------------+-------+
+
+2. After COMMIT
++--------------+-----------+--------------+-------+
+| stage        | record_id | student_name | marks |
++--------------+-----------+--------------+-------+
+| After COMMIT | 1         | Test Student | 95    |
++--------------+-----------+--------------+-------+
+
+3. After ROLLBACK
++----------------+-----------+--------------+-------+
+| stage          | record_id | student_name | marks |
++----------------+-----------+--------------+-------+
+| After ROLLBACK | 1         | Test Student | 95    |
++----------------+-----------+--------------+-------+
+
+Verification:
+- Initial marks were 70.
+- The update to 95 was saved by COMMIT.
+- The later update to 40 was cancelled by ROLLBACK.
+- Final marks remain 95.
+
+Note: These are expected results, not captured execution output. Run the script in MySQL 8 to verify.
