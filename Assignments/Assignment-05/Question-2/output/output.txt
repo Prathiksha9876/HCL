@@ -1,0 +1,46 @@
+Assignment 5 - Question 2: Expected Output
+Run Question 1 before Question 2.
+
+Student table (10 records):
++------------+--------------+--------------------+
+| student_id | student_name | email              |
++------------+--------------+--------------------+
+| 101        | Arun         | arun@example.com   |
+| 102        | Meena        | meena@example.com  |
+| 103        | Kavin        | kavin@example.com  |
+| 104        | Asha         | asha@example.com   |
+| 105        | Bala         | bala@example.com   |
+| 106        | Charan       | charan@example.com |
+| 107        | Divya        | divya@example.com  |
+| 108        | Eshan        | eshan@example.com  |
+| 109        | Farah        | farah@example.com  |
+| 110        | Gokul        | gokul@example.com  |
++------------+--------------+--------------------+
+10 rows
+
+Course table (5 records):
++-----------+--------------------+------------------------+
+| course_id | course_name        | course_duration_months |
++-----------+--------------------+------------------------+
+| 201       | Java Full Stack    | 6                      |
+| 202       | Python Programming | 3                      |
+| 203       | SQL Fundamentals   | 2                      |
+| 204       | Web Development    | 4                      |
+| 205       | Cloud Computing    | 3                      |
++-----------+--------------------+------------------------+
+5 rows
+
+Count verification:
++----------------+
+| total_students |
++----------------+
+| 10             |
++----------------+
+
++--------------+
+| total_courses |
++--------------+
+| 5            |
++--------------+
+
+Note: These are expected results for the supplied sample data, not captured execution output. Run the script in MySQL 8 to verify.
