@@ -1,0 +1,35 @@
+Day 22 – COMMIT and ROLLBACK
+Expected output for a fresh test database
+
+1. Initial value:
++------------+--------------+-------+
+| student_id | student_name | marks |
++------------+--------------+-------+
+| 101        | Test Student | 80.00 |
++------------+--------------+-------+
+
+2. After UPDATE marks = 95.00 and COMMIT:
++------------+--------------+-------+
+| student_id | student_name | marks |
++------------+--------------+-------+
+| 101        | Test Student | 95.00 |
++------------+--------------+-------+
+
+3. Inside the second transaction, after UPDATE marks = 40.00 but before ROLLBACK:
++------------+--------------+-------+
+| student_id | student_name | marks |
++------------+--------------+-------+
+| 101        | Test Student | 40.00 |
++------------+--------------+-------+
+
+4. After ROLLBACK:
++------------+--------------+-------+
+| student_id | student_name | marks |
++------------+--------------+-------+
+| 101        | Test Student | 95.00 |
++------------+--------------+-------+
+
+Conclusion:
+COMMIT saved the change to 95.00. ROLLBACK cancelled the later uncommitted change to 40.00, so the final value stayed 95.00.
+
+Note: This is the expected result for a fresh test database. Run the SQL script in MySQL 8 to verify it.
