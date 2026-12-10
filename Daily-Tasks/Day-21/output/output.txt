@@ -1,0 +1,17 @@
+Day 21 – GROUP BY and AVG()
+Expected output for the sample data
+
++-----------+--------------------+---------------+
+| course_id | course_name        | average_marks |
++-----------+--------------------+---------------+
+| 1         | Java Full Stack    | 90.00         |
+| 2         | Python Programming | 82.00         |
+| 3         | SQL Fundamentals   | 88.00         |
++-----------+--------------------+---------------+
+
+Calculation:
+Java Full Stack: (85 + 95) / 2 = 90
+Python Programming: (80 + 84) / 2 = 82
+SQL Fundamentals: 88 / 1 = 88
+
+Note: This is the expected result based on the INSERT statements in the SQL script. Run the script in MySQL 8 to verify it.
