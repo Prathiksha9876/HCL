@@ -1,0 +1,40 @@
+Assignment 5 - Question 4: Expected Output
+Run Question 1 and Question 2 before Question 4.
+
+1. INNER JOIN (students with enrollments)
++------------+--------------+-----------+--------------------+-----------------+
+| student_id | student_name | course_id | course_name        | enrollment_date |
++------------+--------------+-----------+--------------------+-----------------+
+| 101        | Arun         | 201       | Java Full Stack    | 2026-12-01      |
+| 102        | Meena        | 202       | Python Programming | 2026-12-02      |
+| 103        | Kavin        | 201       | Java Full Stack    | 2026-12-03      |
+| 101        | Arun         | 203       | SQL Fundamentals   | 2026-12-04      |
+| 104        | Asha         | 201       | Java Full Stack    | 2026-12-05      |
+| 105        | Bala         | 202       | Python Programming | 2026-12-06      |
+| 106        | Charan       | 201       | Java Full Stack    | 2026-12-07      |
+| 107        | Divya        | 203       | SQL Fundamentals   | 2026-12-08      |
+| 108        | Eshan        | 202       | Python Programming | 2026-12-09      |
+| 109        | Farah        | 201       | Java Full Stack    | 2026-12-10      |
++------------+--------------+-----------+--------------------+-----------------+
+10 rows
+
+2. LEFT JOIN (all 10 students)
++------------+--------------+--------------------+-----------------+
+| student_id | student_name | course_name        | enrollment_date |
++------------+--------------+--------------------+-----------------+
+| 101        | Arun         | Java Full Stack    | 2026-12-01      |
+| 101        | Arun         | SQL Fundamentals   | 2026-12-04      |
+| 102        | Meena        | Python Programming | 2026-12-02      |
+| 103        | Kavin        | Java Full Stack    | 2026-12-03      |
+| 104        | Asha         | Java Full Stack    | 2026-12-05      |
+| 105        | Bala         | Python Programming | 2026-12-06      |
+| 106        | Charan       | Java Full Stack    | 2026-12-07      |
+| 107        | Divya        | SQL Fundamentals   | 2026-12-08      |
+| 108        | Eshan        | Python Programming | 2026-12-09      |
+| 109        | Farah        | Java Full Stack    | 2026-12-10      |
+| 110        | Gokul        | NULL               | NULL            |
++------------+--------------+--------------------+-----------------+
+11 rows
+
+Note: The LEFT JOIN returns 11 rows because Arun has two course enrollments. Gokul is included with NULL course values because he has no enrollment.
+These are expected results, not captured execution output. Run the script in MySQL 8 to verify.
