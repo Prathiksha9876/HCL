@@ -1,0 +1,32 @@
+DAY 19 – EXPECTED OUTPUT
+Database: student_course_db
+
+SHOW TABLES;
++-----------------------------+
+| Tables_in_student_course_db |
++-----------------------------+
+| Course                      |
+| Enrollment                  |
+| Student                     |
++-----------------------------+
+
+SELECT * FROM Course;
++-----------+---------------------+-----------------+
+| course_id | course_name         | duration_months |
++-----------+---------------------+-----------------+
+| 1         | Java Full Stack     | 6               |
+| 2         | Python Programming  | 4               |
+| 3         | SQL Fundamentals    | 2               |
++-----------+---------------------+-----------------+
+
+SELECT * FROM Enrollment;
++---------------+------------+-----------+-----------------+
+| enrollment_id | student_id | course_id | enrollment_date |
++---------------+------------+-----------+-----------------+
+| 1001          | 101        | 1         | 2026-12-01      |
+| 1002          | 102        | 2         | 2026-12-02      |
+| 1003          | 103        | 1         | 2026-12-03      |
+| 1004          | 101        | 3         | 2026-12-04      |
++---------------+------------+-----------+-----------------+
+
+All four enrollment rows reference an existing student and course.

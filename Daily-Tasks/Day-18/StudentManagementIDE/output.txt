@@ -1,0 +1,6 @@
+Student Details
+----------------
+Student ID: 101
+Name: Rahul
+Course: Java Full Stack
+Marks: 89.5
