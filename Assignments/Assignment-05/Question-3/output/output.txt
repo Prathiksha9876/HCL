@@ -1,0 +1,43 @@
+Assignment 5 - Question 3: Expected Output
+Run Question 1 and Question 2 before Question 3.
+
+1. WHERE student_id = 104
++------------+--------------+------------------+
+| student_id | student_name | email            |
++------------+--------------+------------------+
+| 104        | Asha         | asha@example.com |
++------------+--------------+------------------+
+1 row
+
+2. IN (201, 203, 205)
++-----------+------------------+
+| course_id | course_name      |
++-----------+------------------+
+| 201       | Java Full Stack  |
+| 203       | SQL Fundamentals |
+| 205       | Cloud Computing  |
++-----------+------------------+
+3 rows
+
+3. BETWEEN 103 AND 107
++------------+--------------+
+| student_id | student_name |
++------------+--------------+
+| 103        | Kavin        |
+| 104        | Asha         |
+| 105        | Bala         |
+| 106        | Charan       |
+| 107        | Divya        |
++------------+--------------+
+5 rows
+
+4. LIKE 'A%'
++------------+--------------+
+| student_id | student_name |
++------------+--------------+
+| 101        | Arun         |
+| 104        | Asha         |
++------------+--------------+
+2 rows
+
+Note: These are expected results for the supplied sample data, not captured execution output. Run the script in MySQL 8 to verify.
