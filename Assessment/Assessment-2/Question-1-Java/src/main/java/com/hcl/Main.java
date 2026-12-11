@@ -18,8 +18,8 @@ public class Main {
         service.displayTopper();
         service.sortStudentsByMarks();
         service.groupStudentsByDepartment();
-        // service.generateDepartmentReport();
-        service.generateDepartmentReportAsync();
+        service.generateDepartmentReport();
+        // service.generateDepartmentReportAsync();
         System.out.println("\n========== STUDENT SEARCH ==========");
 
 Optional<Student> result = service.findStudentById(999);

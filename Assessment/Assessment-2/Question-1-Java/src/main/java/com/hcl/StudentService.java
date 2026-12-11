@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.Comparator;
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
+
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
+// import java.util.concurrent.CompletableFuture;
 import java.util.DoubleSummaryStatistics;
 import java.util.stream.Collectors;
 public class StudentService {
@@ -41,19 +41,19 @@ public class StudentService {
     }
 
     // Display students scoring above 75% using Predicate
-    public void displayHighScorers() {
+    // public void displayHighScorers() {
 
-        System.out.println("\n========== STUDENTS ABOVE 75% ==========");
+    //     System.out.println("\n========== STUDENTS ABOVE 75% ==========");
 
-        Predicate<Student> highScorer =
-                student -> student.getPercentage() > 75;
+    //     Predicate<Student> highScorer =
+    //             student -> student.getPercentage() > 75;
 
-        for (Student student : students) {
-            if (highScorer.test(student)) {
-                student.displayStudent();
-            }
-        }
-    }
+    //     for (Student student : students) {
+    //         if (highScorer.test(student)) {
+    //             student.displayStudent();
+    //         }
+    //     }
+    // }
 
     // Display students scoring above 75% using Streams
     public void displayHighScorersUsingStreams() {
@@ -175,23 +175,23 @@ public class StudentService {
             .filter(student -> student.getStudentId() == studentId)
             .findFirst();
 }
-public void generateDepartmentReportAsync() {
+// public void generateDepartmentReportAsync() {
 
-    System.out.println("\n========== ASYNC REPORT GENERATION ==========");
+//     System.out.println("\n========== ASYNC REPORT GENERATION ==========");
 
-    CompletableFuture<Void> future =
-            CompletableFuture.runAsync(() -> {
+//     CompletableFuture<Void> future =
+//             CompletableFuture.runAsync(() -> {
 
-                System.out.println("Generating report in background...");
+//                 System.out.println("Generating report in background...");
 
-                generateDepartmentReport();
+//                 generateDepartmentReport();
 
-            });
+//             });
 
-    future.join();
+//     future.join();
 
-    System.out.println("Asynchronous report generation completed!");
-}
+//     System.out.println("Asynchronous report generation completed!");
+// }
     // Return student list
     public List<Student> getStudents() {
     return List.copyOf(students);
