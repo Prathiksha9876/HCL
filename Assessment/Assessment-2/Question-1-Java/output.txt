@@ -1,3 +1,4 @@
+
 ========== ALL STUDENTS ==========
 Student ID: 101
 Student Name: Rahul
@@ -272,3 +273,7 @@ Average Percentage: 85.00%
 Highest Percentage: 91.67%
 Lowest Percentage: 71.67%
 ----------------------------------
+Asynchronous report generation completed!
+
+========== STUDENT SEARCH ==========
+Student not found!
