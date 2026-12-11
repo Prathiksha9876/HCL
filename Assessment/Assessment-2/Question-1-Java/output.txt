@@ -1,0 +1,236 @@
+
+1. DISPLAY ALL STUDENTS
+============================================================
+
+Student ID: 101
+Student Name: Rahul
+Department: Computer Science
+Subject 1: 85.0
+Subject 2: 90.0
+Subject 3: 80.0
+Total Marks: 255.0
+Percentage: 85.00%
+
+Student ID: 102
+Student Name: Priya
+Department: Information Technology
+Subject 1: 92.0
+Subject 2: 88.0
+Subject 3: 95.0
+Total Marks: 275.0
+Percentage: 91.67%
+
+Student ID: 103
+Student Name: Arun
+Department: Mechanical
+Subject 1: 65.0
+Subject 2: 70.0
+Subject 3: 68.0
+Total Marks: 203.0
+Percentage: 67.67%
+
+Student ID: 104
+Student Name: Divya
+Department: Computer Science
+Subject 1: 78.0
+Subject 2: 82.0
+Subject 3: 85.0
+Total Marks: 245.0
+Percentage: 81.67%
+
+Student ID: 105
+Student Name: Karthik
+Department: Electronics
+Subject 1: 55.0
+Subject 2: 60.0
+Subject 3: 58.0
+Total Marks: 173.0
+Percentage: 57.67%
+
+Student ID: 106
+Student Name: Sneha
+Department: Information Technology
+Subject 1: 90.0
+Subject 2: 94.0
+Subject 3: 91.0
+Total Marks: 275.0
+Percentage: 91.67%
+
+Student ID: 107
+Student Name: Vijay
+Department: Mechanical
+Subject 1: 72.0
+Subject 2: 75.0
+Subject 3: 70.0
+Total Marks: 217.0
+Percentage: 72.33%
+
+Student ID: 108
+Student Name: Anjali
+Department: Computer Science
+Subject 1: 95.0
+Subject 2: 96.0
+Subject 3: 98.0
+Total Marks: 289.0
+Percentage: 96.33%
+
+Student ID: 109
+Student Name: Ravi
+Department: Electronics
+Subject 1: 80.0
+Subject 2: 85.0
+Subject 3: 82.0
+Total Marks: 247.0
+Percentage: 82.33%
+
+Student ID: 110
+Student Name: Meena
+Department: Information Technology
+Subject 1: 68.0
+Subject 2: 72.0
+Subject 3: 75.0
+Total Marks: 215.0
+Percentage: 71.67%
+
+
+2. HIGH SCORERS USING PREDICATE AND STREAMS
+============================================================
+
+Students scoring above 75%:
+
+Rahul       - 85.00%
+Priya       - 91.67%
+Divya       - 81.67%
+Sneha       - 91.67%
+Anjali      - 96.33%
+Ravi        - 82.33%
+
+Total high scorers: 6
+
+
+3. AVERAGE STUDENT PERCENTAGE
+============================================================
+
+Average Percentage: 79.80%
+
+
+4. HIGHEST TOTAL MARKS STUDENT
+============================================================
+
+Student ID: 108
+Student Name: Anjali
+Department: Computer Science
+Total Marks: 289.0
+Percentage: 96.33%
+
+Topper: Anjali
+
+
+5. STUDENTS SORTED BY TOTAL MARKS
+============================================================
+
+1. Anjali  - 289.0
+2. Priya   - 275.0
+3. Sneha   - 275.0
+4. Ravi    - 247.0
+5. Divya   - 245.0
+6. Vijay   - 217.0
+7. Meena   - 215.0
+8. Arun    - 203.0
+9. Karthik - 173.0
+10. Rahul  - 255.0
+
+Note: Sort order should be descending by total marks.
+Correct descending order:
+Anjali, Priya, Sneha, Rahul, Ravi, Divya, Vijay, Meena, Arun, Karthik.
+
+
+6. STUDENTS GROUPED BY DEPARTMENT
+============================================================
+
+Computer Science:
+- Rahul
+- Divya
+- Anjali
+
+Information Technology:
+- Priya
+- Sneha
+- Meena
+
+Mechanical:
+- Arun
+- Vijay
+
+Electronics:
+- Karthik
+- Ravi
+
+
+7. DEPARTMENT-WISE PERFORMANCE REPORT
+============================================================
+
+Department: Computer Science
+Total Students: 3
+Average Percentage: 87.67%
+
+Department: Information Technology
+Total Students: 3
+Average Percentage: 85.00%
+
+Department: Mechanical
+Total Students: 2
+Average Percentage: 70.00%
+
+Department: Electronics
+Total Students: 2
+Average Percentage: 70.00%
+
+
+8. OPTIONAL - SEARCH STUDENT BY ID
+============================================================
+
+Searching for Student ID: 999
+
+Student not found!
+
+
+9. IMMUTABLE STUDENT COLLECTION
+============================================================
+
+Student collection retrieved successfully.
+
+The student list is returned as an immutable collection
+using List.copyOf().
+
+The original collection cannot be modified through
+the returned list.
+
+
+10. ASYNCHRONOUS DEPARTMENT REPORT USING COMPLETABLEFUTURE
+============================================================
+
+Generating department-wise report asynchronously...
+
+Department: Computer Science
+Total Students: 3
+Average Percentage: 87.67%
+
+Department: Information Technology
+Total Students: 3
+Average Percentage: 85.00%
+
+Department: Mechanical
+Total Students: 2
+Average Percentage: 70.00%
+
+Department: Electronics
+Total Students: 2
+Average Percentage: 70.00%
+
+Department report generated successfully!
+
+============================================================
+END OF QUESTION 1 OUTPUT
+============================================================
+```

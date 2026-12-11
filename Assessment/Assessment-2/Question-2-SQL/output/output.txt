@@ -1,0 +1,392 @@
+
+------------------------------------------------------------
+1. TABLE CREATION
+------------------------------------------------------------
+
+Database created: course_enrollment_db
+
+Tables created successfully:
+
+Student
+Course
+Enrollment
+Payment
+
+
+------------------------------------------------------------
+2. INSERTED RECORD COUNTS
+------------------------------------------------------------
+
+Table       Total Records
+-------------------------
+Student          10
+Course            5
+Enrollment       15
+Payment          15
+
+
+------------------------------------------------------------
+3. STUDENT TABLE
+------------------------------------------------------------
+
++------------+--------------+------------------------+-------------------+---------------+
+| student_id | student_name | department             | email             | admission_date|
++------------+--------------+------------------------+-------------------+---------------+
+| 101        | Rahul        | Computer Science       | rahul@gmail.com   | 2025-06-10    |
+| 102        | Priya        | Information Technology | priya@gmail.com   | 2025-06-12    |
+| 103        | Arun         | Mechanical             | arun@gmail.com    | 2025-06-15    |
+| 104        | Divya        | Computer Science       | divya@gmail.com   | 2025-06-18    |
+| 105        | Karthik      | Electronics            | karthik@gmail.com | 2025-06-20    |
+| 106        | Sneha        | Information Technology | sneha@gmail.com   | 2025-06-22    |
+| 107        | Vijay        | Mechanical             | vijay@gmail.com   | 2025-06-25    |
+| 108        | Anjali       | Computer Science       | anjali@gmail.com  | 2025-06-28    |
+| 109        | Ravi         | Electronics            | ravi@gmail.com    | 2025-07-01    |
+| 110        | Meena        | Information Technology | meena@gmail.com   | 2025-07-05    |
++------------+--------------+------------------------+-------------------+---------------+
+
+
+------------------------------------------------------------
+4. COURSE TABLE
+------------------------------------------------------------
+
++-----------+----------------------+-------------+------------+
+| course_id | course_name          | category    | course_fee |
++-----------+----------------------+-------------+------------+
+| 201       | Java Full Stack      | Programming | 15000.00   |
+| 202       | Python Programming   | Programming | 10000.00   |
+| 203       | Database Management  | Database    | 8000.00    |
+| 204       | Web Development      | Development | 18000.00   |
+| 205       | Data Science         | Analytics   | 20000.00   |
++-----------+----------------------+-------------+------------+
+
+
+------------------------------------------------------------
+5. ENROLLMENT TABLE
+------------------------------------------------------------
+
++---------------+------------+-----------+-----------------+-----------+
+| enrollment_id | student_id | course_id | enrollment_date | status    |
++---------------+------------+-----------+-----------------+-----------+
+| 1001          | 101        | 201       | 2026-01-05      | Enrolled  |
+| 1002          | 101        | 203       | 2026-01-07      | Enrolled  |
+| 1003          | 102        | 201       | 2026-01-08      | Completed |
+| 1004          | 102        | 202       | 2026-01-10      | Enrolled  |
+| 1005          | 103        | 203       | 2026-01-12      | Enrolled  |
+| 1006          | 104        | 204       | 2026-01-15      | Completed |
+| 1007          | 104        | 201       | 2026-01-17      | Enrolled  |
+| 1008          | 105        | 202       | 2026-01-18      | Enrolled  |
+| 1009          | 106        | 205       | 2026-01-20      | Enrolled  |
+| 1010          | 106        | 201       | 2026-01-22      | Completed |
+| 1011          | 107        | 203       | 2026-01-25      | Enrolled  |
+| 1012          | 108        | 205       | 2026-01-27      | Completed |
+| 1013          | 108        | 204       | 2026-01-29      | Enrolled  |
+| 1014          | 109        | 202       | 2026-02-01      | Enrolled  |
+| 1015          | 110        | 201       | 2026-02-03      | Enrolled  |
++---------------+------------+-----------+-----------------+-----------+
+
+
+------------------------------------------------------------
+6. PAYMENT TABLE
+------------------------------------------------------------
+
++------------+---------------+----------+--------------+----------------+
+| payment_id | enrollment_id | amount   | payment_date | payment_status |
++------------+---------------+----------+--------------+----------------+
+| 5001       | 1001          | 15000.00 | 2026-01-05   | Successful     |
+| 5002       | 1002          | 8000.00  | 2026-01-07   | Successful     |
+| 5003       | 1003          | 15000.00 | 2026-01-08   | Successful     |
+| 5004       | 1004          | 10000.00 | 2026-01-10   | Pending        |
+| 5005       | 1005          | 8000.00  | 2026-01-12   | Successful     |
+| 5006       | 1006          | 18000.00 | 2026-01-15   | Successful     |
+| 5007       | 1007          | 15000.00 | 2026-01-17   | Failed         |
+| 5008       | 1008          | 10000.00 | 2026-01-18   | Successful     |
+| 5009       | 1009          | 20000.00 | 2026-01-20   | Pending        |
+| 5010       | 1010          | 15000.00 | 2026-01-22   | Successful     |
+| 5011       | 1011          | 8000.00  | 2026-01-25   | Successful     |
+| 5012       | 1012          | 20000.00 | 2026-01-27   | Successful     |
+| 5013       | 1013          | 18000.00 | 2026-01-29   | Pending        |
+| 5014       | 1014          | 10000.00 | 2026-02-01   | Successful     |
+| 5015       | 1015          | 15000.00 | 2026-02-03   | Successful     |
++------------+---------------+----------+--------------+----------------+
+
+
+------------------------------------------------------------
+7. WHERE - STUDENTS FROM COMPUTER SCIENCE
+------------------------------------------------------------
+
++------------+--------------+------------------+
+| student_id | student_name | department       |
++------------+--------------+------------------+
+| 101        | Rahul        | Computer Science |
+| 104        | Divya        | Computer Science |
+| 108        | Anjali       | Computer Science |
++------------+--------------+------------------+
+
+Total rows: 3
+
+
+------------------------------------------------------------
+8. BETWEEN - COURSES WITH FEES BETWEEN 5000 AND 20000
+------------------------------------------------------------
+
++-----------+----------------------+-------------+------------+
+| course_id | course_name          | category    | course_fee |
++-----------+----------------------+-------------+------------+
+| 201       | Java Full Stack      | Programming | 15000.00   |
+| 202       | Python Programming   | Programming | 10000.00   |
+| 203       | Database Management  | Database    | 8000.00    |
+| 204       | Web Development      | Development | 18000.00   |
+| 205       | Data Science         | Analytics   | 20000.00   |
++-----------+----------------------+-------------+------------+
+
+Total rows: 5
+
+
+------------------------------------------------------------
+9. INNER JOIN - STUDENTS ENROLLED IN MULTIPLE COURSES
+------------------------------------------------------------
+
++------------+--------------+--------------+
+| student_id | student_name | total_courses|
++------------+--------------+--------------+
+| 101        | Rahul        | 2            |
+| 102        | Priya        | 2            |
+| 104        | Divya        | 2            |
+| 106        | Sneha        | 2            |
+| 108        | Anjali       | 2            |
++------------+--------------+--------------+
+
+Total rows: 5
+
+
+------------------------------------------------------------
+10. DETAILED INNER JOIN - STUDENT COURSE DETAILS
+------------------------------------------------------------
+
++--------------+----------------------+-----------------+-----------+
+| student_name | course_name          | enrollment_date | status    |
++--------------+----------------------+-----------------+-----------+
+| Anjali       | Data Science         | 2026-01-27      | Completed |
+| Anjali       | Web Development      | 2026-01-29      | Enrolled  |
+| Divya        | Web Development      | 2026-01-15      | Completed |
+| Divya        | Java Full Stack      | 2026-01-17      | Enrolled  |
+| Priya        | Java Full Stack      | 2026-01-08      | Completed |
+| Priya        | Python Programming   | 2026-01-10      | Enrolled  |
+| Rahul        | Java Full Stack      | 2026-01-05      | Enrolled  |
+| Rahul        | Database Management  | 2026-01-07      | Enrolled  |
+| Sneha        | Data Science         | 2026-01-20      | Enrolled  |
+| Sneha        | Java Full Stack      | 2026-01-22      | Completed |
++--------------+----------------------+-----------------+-----------+
+
+Total rows: 10
+
+
+------------------------------------------------------------
+11. LEFT JOIN - ALL STUDENTS AND THEIR ENROLLMENTS
+------------------------------------------------------------
+
++------------+--------------+---------------+-----------+-----------------+
+| student_id | student_name | enrollment_id | course_id | enrollment_date |
++------------+--------------+---------------+-----------+-----------------+
+| 101        | Rahul        | 1001          | 201       | 2026-01-05      |
+| 101        | Rahul        | 1002          | 203       | 2026-01-07      |
+| 102        | Priya        | 1003          | 201       | 2026-01-08      |
+| 102        | Priya        | 1004          | 202       | 2026-01-10      |
+| 103        | Arun         | 1005          | 203       | 2026-01-12      |
+| 104        | Divya        | 1006          | 204       | 2026-01-15      |
+| 104        | Divya        | 1007          | 201       | 2026-01-17      |
+| 105        | Karthik      | 1008          | 202       | 2026-01-18      |
+| 106        | Sneha        | 1009          | 205       | 2026-01-20      |
+| 106        | Sneha        | 1010          | 201       | 2026-01-22      |
+| 107        | Vijay        | 1011          | 203       | 2026-01-25      |
+| 108        | Anjali       | 1012          | 205       | 2026-01-27      |
+| 108        | Anjali       | 1013          | 204       | 2026-01-29      |
+| 109        | Ravi         | 1014          | 202       | 2026-02-01      |
+| 110        | Meena        | 1015          | 201       | 2026-02-03      |
++------------+--------------+---------------+-----------+-----------------+
+
+Total rows: 15
+
+Note: All 10 sample students currently have at least one enrollment.
+The LEFT JOIN would also display students without enrollments
+with NULL values in the enrollment columns.
+
+
+------------------------------------------------------------
+12. GROUP BY - COURSE-WISE ENROLLMENT REPORT
+------------------------------------------------------------
+
++-----------+----------------------+-------------------+
+| course_id | course_name          | total_enrollments |
++-----------+----------------------+-------------------+
+| 201       | Java Full Stack      | 5                 |
+| 202       | Python Programming   | 3                 |
+| 203       | Database Management  | 3                 |
+| 204       | Web Development      | 2                 |
+| 205       | Data Science         | 2                 |
++-----------+----------------------+-------------------+
+
+Total rows: 5
+
+
+------------------------------------------------------------
+13. HAVING - COURSES WITH MORE THAN 3 ENROLLMENTS
+------------------------------------------------------------
+
++-----------------+-------------------+
+| course_name     | total_enrollments |
++-----------------+-------------------+
+| Java Full Stack | 5                 |
++-----------------+-------------------+
+
+Total rows: 1
+
+
+------------------------------------------------------------
+14. SUM - TOTAL REVENUE FROM SUCCESSFUL PAYMENTS
+------------------------------------------------------------
+
++----------------------------+
+| total_successful_revenue   |
++----------------------------+
+| 142000.00                  |
++----------------------------+
+
+Total successful revenue: 142000.00
+
+
+------------------------------------------------------------
+15. VIEW - STUDENT COURSE PAYMENT DETAILS
+------------------------------------------------------------
+
+View created successfully:
+StudentCoursePaymentView
+
++--------------+----------------------+-----------------+----------------+
+| student_name | course_name          | enrollment_date | payment_status |
++--------------+----------------------+-----------------+----------------+
+| Rahul        | Java Full Stack      | 2026-01-05      | Successful     |
+| Rahul        | Database Management  | 2026-01-07      | Successful     |
+| Priya        | Java Full Stack      | 2026-01-08      | Successful     |
+| Priya        | Python Programming   | 2026-01-10      | Pending        |
+| Arun         | Database Management  | 2026-01-12      | Successful     |
+| Divya        | Web Development      | 2026-01-15      | Successful     |
+| Divya        | Java Full Stack      | 2026-01-17      | Failed         |
+| Karthik      | Python Programming   | 2026-01-18      | Successful     |
+| Sneha        | Data Science         | 2026-01-20      | Pending        |
+| Sneha        | Java Full Stack      | 2026-01-22      | Successful     |
+| Vijay        | Database Management  | 2026-01-25      | Successful     |
+| Anjali       | Data Science         | 2026-01-27      | Successful     |
+| Anjali       | Web Development      | 2026-01-29      | Pending        |
+| Ravi         | Python Programming   | 2026-02-01      | Successful     |
+| Meena        | Java Full Stack      | 2026-02-03      | Successful     |
++--------------+----------------------+-----------------+----------------+
+
+Total rows: 15
+
+
+------------------------------------------------------------
+16. INDEX CREATION
+------------------------------------------------------------
+
+Index created successfully:
+idx_enrollment_student_id
+
+Index verification:
+SHOW INDEX FROM Enrollment;
+
+Indexes available:
+1. PRIMARY
+2. idx_enrollment_student_id
+
+
+------------------------------------------------------------
+17. COMMIT TRANSACTION
+------------------------------------------------------------
+
+Transaction started successfully.
+
+UPDATE Enrollment
+SET status = 'Completed'
+WHERE enrollment_id = 1001;
+
+Query OK, 1 row affected.
+
+COMMIT;
+
+Transaction committed successfully.
+
+Verification:
+
++---------------+------------+-----------+-----------------+-----------+
+| enrollment_id | student_id | course_id | enrollment_date | status    |
++---------------+------------+-----------+-----------------+-----------+
+| 1001          | 101        | 201       | 2026-01-05      | Completed |
++---------------+------------+-----------+-----------------+-----------+
+
+
+------------------------------------------------------------
+18. ROLLBACK TRANSACTION
+------------------------------------------------------------
+
+Transaction started successfully.
+
+UPDATE Enrollment
+SET status = 'Cancelled'
+WHERE enrollment_id = 1002;
+
+Query OK, 1 row affected.
+
+Before ROLLBACK:
+
++---------------+------------+-----------+-----------------+-----------+
+| enrollment_id | student_id | course_id | enrollment_date | status    |
++---------------+------------+-----------+-----------------+-----------+
+| 1002          | 101        | 203       | 2026-01-07      | Cancelled |
++---------------+------------+-----------+-----------------+-----------+
+
+ROLLBACK;
+
+Transaction rolled back successfully.
+
+After ROLLBACK:
+
++---------------+------------+-----------+-----------------+-----------+
+| enrollment_id | student_id | course_id | enrollment_date | status    |
++---------------+------------+-----------+-----------------+-----------+
+| 1002          | 101        | 203       | 2026-01-07      | Enrolled  |
++---------------+------------+-----------+-----------------+-----------+
+
+
+------------------------------------------------------------
+19. STUDENTS WITH INCOMPLETE PAYMENTS
+------------------------------------------------------------
+
++------------+--------------+----------------------+----------+----------------+
+| student_id | student_name | course_name          | amount   | payment_status |
++------------+--------------+----------------------+----------+----------------+
+| 102        | Priya        | Python Programming   | 10000.00 | Pending        |
+| 104        | Divya        | Java Full Stack      | 15000.00 | Failed         |
+| 106        | Sneha        | Data Science         | 20000.00 | Pending        |
+| 108        | Anjali       | Web Development      | 18000.00 | Pending        |
++------------+--------------+----------------------+----------+----------------+
+
+Total rows: 4
+
+
+------------------------------------------------------------
+20. ADDITIONAL ANALYTICS - PAYMENT STATUS SUMMARY
+------------------------------------------------------------
+
++----------------+--------------------+-------------+
+| payment_status | total_transactions | total_amount|
++----------------+--------------------+-------------+
+| Failed         | 1                  | 15000.00    |
+| Pending        | 3                  | 48000.00    |
+| Successful     | 11                 | 142000.00   |
++----------------+--------------------+-------------+
+
+
+============================================================
+END OF QUESTION 2 SQL OUTPUT
+============================================================
