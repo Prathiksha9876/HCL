@@ -1,0 +1,10 @@
+POST /api/students
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Ananya Sharma",
+  "email": "ananya@example.com",
+  "age": 21
+}
