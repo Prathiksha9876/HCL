@@ -1,0 +1,10 @@
+PUT /api/students/1
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Ananya Sharma",
+  "email": "ananya.sharma@example.com",
+  "age": 22
+}
