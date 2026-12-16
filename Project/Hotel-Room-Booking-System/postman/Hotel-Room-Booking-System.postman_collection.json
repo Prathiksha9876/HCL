@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Hotel Room Booking System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "guestId",
+      "value": "1"
+    },
+    {
+      "key": "roomTypeId",
+      "value": "1"
+    },
+    {
+      "key": "roomId",
+      "value": "1"
+    },
+    {
+      "key": "ratePlanId",
+      "value": "1"
+    },
+    {
+      "key": "reservationId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Guests",
+      "item": [
+        {
+          "name": "Create Guest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Rahul\",\n  \"lastName\": \"Sharma\",\n  \"email\": \"rahul.test@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"address\": \"Chennai, Tamil Nadu\"\n}"
+            },
+            "url": "{{baseUrl}}/guests"
+          }
+        },
+        {
+          "name": "List Guests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/guests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Create Room Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Deluxe\",\n  \"description\": \"Deluxe double room\",\n  \"maxOccupancy\": 3,\n  \"bedType\": \"Queen\"\n}"
+            },
+            "url": "{{baseUrl}}/room-types"
+          }
+        },
+        {
+          "name": "Create Room",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomNumber\": \"101\",\n  \"roomTypeId\": 1,\n  \"floor\": 1,\n  \"status\": \"AVAILABLE\",\n  \"description\": \"First floor\"\n}"
+            },
+            "url": "{{baseUrl}}/rooms"
+          }
+        },
+        {
+          "name": "Create Rate Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Standard Flexible\",\n  \"roomTypeId\": 1,\n  \"basePrice\": 3500.0,\n  \"currency\": \"INR\",\n  \"startDate\": \"2027-01-01\",\n  \"endDate\": \"2027-12-31\"\n}"
+            },
+            "url": "{{baseUrl}}/rate-plans"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservations",
+      "item": [
+        {
+          "name": "Search Availability",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reservations/availability?checkIn=2027-01-10&checkOut=2027-01-12&adults=2&children=0"
+          }
+        },
+        {
+          "name": "Create Reservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestId\": 1,\n  \"roomTypeId\": 1,\n  \"ratePlanId\": 1,\n  \"checkInDate\": \"2027-01-10\",\n  \"checkOutDate\": \"2027-01-12\",\n  \"adults\": 2,\n  \"children\": 0\n}"
+            },
+            "url": "{{baseUrl}}/reservations"
+          }
+        },
+        {
+          "name": "Confirm Reservation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/reservations/{{reservationId}}/confirm"
+          }
+        },
+        {
+          "name": "Cancel Reservation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/reservations/{{reservationId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Front Desk",
+      "item": [
+        {
+          "name": "Check In",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/front-desk/reservations/{{reservationId}}/check-in?roomId={{roomId}}"
+          }
+        },
+        {
+          "name": "Add Folio Charge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Restaurant\",\n  \"amount\": 850.0\n}"
+            },
+            "url": "{{baseUrl}}/front-desk/reservations/{{reservationId}}/charges"
+          }
+        },
+        {
+          "name": "View Folio",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/front-desk/reservations/{{reservationId}}/folio"
+          }
+        },
+        {
+          "name": "Check Out / Invoice",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/front-desk/reservations/{{reservationId}}/check-out"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Occupancy",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/occupancy?date=2027-01-10"
+          }
+        },
+        {
+          "name": "ADR",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/adr?from=2027-01-01&to=2027-01-31"
+          }
+        }
+      ]
+    }
+  ]
+}
