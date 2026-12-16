@@ -1,0 +1,6 @@
+Day 27 – Execution Results
+
+POST /api/students creates a student and returns HTTP 201.
+GET /api/students/1 returns HTTP 200 after student 1 has been created.
+Swagger UI: http://localhost:8080/swagger-ui/index.html
+OpenAPI JSON: http://localhost:8080/v3/api-docs
