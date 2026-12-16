@@ -1,0 +1,10 @@
+Day 25 – Execution Results
+
+Application: Service layer and constructor injection
+Run: mvn spring-boot:run
+
+POST /api/students
+Request: {"name":"Priya Kumar","email":"priya@example.com","age":22}
+Expected HTTP status: 201 Created
+Response: {"id":1,"name":"Priya Kumar","email":"priya@example.com","age":22}
+The controller delegates the operation to StudentService.
