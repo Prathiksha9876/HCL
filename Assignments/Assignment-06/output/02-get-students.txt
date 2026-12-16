@@ -1,0 +1,23 @@
+GET /api/students
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+[
+  {
+    "id": 1,
+    "name": "Ananya Sharma",
+    "email": "ananya@example.com",
+    "age": 21
+  }
+]
+
+GET /api/students/1
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Ananya Sharma",
+  "email": "ananya@example.com",
+  "age": 21
+}
