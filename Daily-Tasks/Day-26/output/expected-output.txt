@@ -1,0 +1,9 @@
+Day 26 – Execution Results
+
+Application: Global exception handling
+Run: mvn spring-boot:run
+
+POST /api/students creates a student and returns HTTP 201.
+GET /api/students/1 returns HTTP 200 after student 1 has been created.
+GET /api/students/999 returns HTTP 404 Not Found.
+Response body includes status 404, error "Not Found", and the student ID in the message.
