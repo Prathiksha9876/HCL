@@ -1,0 +1,11 @@
+Day 24 – Execution Results
+
+Application: Student DTO and validation
+Run: mvn spring-boot:run
+
+POST /api/students
+Request: {"name":"Rahul Sharma","email":"rahul@example.com","age":21}
+Expected HTTP status: 201 Created
+Response: {"id":1,"name":"Rahul Sharma","email":"rahul@example.com","age":21}
+
+Invalid input with an empty name, invalid email, or age below 16 returns HTTP 400 Bad Request.
