@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Day 28 - Books API",
+    "description": "CRUD and search tests for the in-memory Books REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "bookId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create Book - 201 + Location",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert C. Martin\",\n  \"category\": \"Programming\",\n  \"publishedYear\": 2008\n}" },
+        "url": "{{baseUrl}}/api/books"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('201 Created', function () { pm.response.to.have.status(201); });",
+        "pm.test('Location header exists', function () { pm.expect(pm.response.headers.get('Location')).to.exist; });",
+        "if (pm.response.code === 201) { pm.collectionVariables.set('bookId', pm.response.json().id); }"
+      ] } }]
+    },
+    {
+      "name": "Get All Books",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/books" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "Get Book By ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/books/{{bookId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "Search by Author",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/books/search?author=Robert" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Search returns 200', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "Update Book",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean Code - Revised\",\n  \"author\": \"Robert C. Martin\",\n  \"category\": \"Programming\",\n  \"publishedYear\": 2008\n}" },
+        "url": "{{baseUrl}}/api/books/{{bookId}}"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function () { pm.response.to.have.status(200); });"] } }]
+    },
+    {
+      "name": "Delete Book - 204 No Content",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('204 No Content', function () { pm.response.to.have.status(204); });",
+        "pm.test('Empty response body', function () { pm.expect(pm.response.text()).to.eql(''); });"
+      ] } }]
+    }
+  ]
+}
