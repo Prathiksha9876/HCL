@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Assignment 07 - JWT Role Security",
+    "_postman_id": "c61a7bb1-2ed2-4d73-96c8-007000000007",
+    "description": "Local test collection for public, login, ADMIN and STUDENT endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "adminToken", "value": ""},
+    {"key": "studentToken", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Public health",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/public/health"}
+    },
+    {
+      "name": "Login ADMIN",
+      "event": [{
+        "listen": "test",
+        "script": {"type": "text/javascript", "exec": [
+          "if (pm.response.code === 200) {",
+          "  pm.collectionVariables.set('adminToken', pm.response.json().accessToken);",
+          "}"
+        ]}
+      }],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"},
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Login STUDENT",
+      "event": [{
+        "listen": "test",
+        "script": {"type": "text/javascript", "exec": [
+          "if (pm.response.code === 200) {",
+          "  pm.collectionVariables.set('studentToken', pm.response.json().accessToken);",
+          "}"
+        ]}
+      }],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"username\": \"student\",\n  \"password\": \"Student@123\"\n}"},
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "ADMIN dashboard - ADMIN token",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+        "url": "{{baseUrl}}/api/admin/dashboard"
+      }
+    },
+    {
+      "name": "ADMIN dashboard - STUDENT token (403)",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{studentToken}}"}],
+        "url": "{{baseUrl}}/api/admin/dashboard"
+      }
+    },
+    {
+      "name": "STUDENT profile - STUDENT token",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{studentToken}}"}],
+        "url": "{{baseUrl}}/api/student/profile"
+      }
+    },
+    {
+      "name": "STUDENT profile - ADMIN token (403)",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+        "url": "{{baseUrl}}/api/student/profile"
+      }
+    },
+    {
+      "name": "ADMIN dashboard - no token (401)",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/admin/dashboard"}
+    }
+  ]
+}
