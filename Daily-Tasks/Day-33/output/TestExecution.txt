@@ -1,0 +1,23 @@
+Day 33 – Mock a Repository in a Service Test
+
+Test class: ProductServiceTest
+Frameworks: JUnit 5 and Mockito
+
+Test scenarios covered:
+
+1. shouldReturnProductWhenProductExists
+   Mock repository response: Product with ID 1, name Laptop, and price 55000.0
+   Assertions: Product name and price
+   Repository interaction: findById(1L) verified
+
+2. shouldThrowExceptionWhenProductDoesNotExist
+   Mock repository response: Optional.empty()
+   Assertion: IllegalArgumentException with the product ID in the message
+   Repository interaction: findById(2L) verified
+
+3. shouldSaveProductUsingRepository
+   Mock repository response: Saved product with ID 3
+   Assertions: Saved product ID and name
+   Repository interaction: save(product) verified
+
+The above scenarios are implemented in ProductServiceTest.java. This file documents the test coverage; execution has not been independently verified in the local IDE.
