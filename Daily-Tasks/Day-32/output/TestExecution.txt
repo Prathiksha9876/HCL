@@ -1,0 +1,24 @@
+GradeCalculatorTest
+Parameterized test: shouldReturnCorrectGradeForGivenMarks
+
+Input marks     Result
+100             A
+95              A
+90              A
+89              B
+80              B
+79              C
+70              C
+69              D
+60              D
+59              E
+40              E
+39              F
+0               F
+-1              Invalid Marks
+101             Invalid Marks
+
+Test cases: 15
+Failures: 0
+Errors: 0
+Status: SUCCESS
