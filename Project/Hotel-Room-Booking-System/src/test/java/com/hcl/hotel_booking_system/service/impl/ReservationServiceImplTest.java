@@ -31,6 +31,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import org.mockito.ArgumentCaptor;
 
 @ExtendWith(MockitoExtension.class)
 class ReservationServiceImplTest {
@@ -120,7 +121,20 @@ class ReservationServiceImplTest {
         );
         assertTrue(response.confirmationNumber().startsWith("HTL-"));
 
-        verify(reservations).save(any(Reservation.class));
+        ArgumentCaptor<Reservation> captor =
+                ArgumentCaptor.forClass(Reservation.class);
+
+        verify(reservations).save(captor.capture());
+
+        Reservation savedReservation = captor.getValue();
+
+        assertNotNull(savedReservation);
+        assertEquals(guest, savedReservation.getGuest());
+        assertEquals(type, savedReservation.getRoomType());
+        assertEquals(
+                ReservationStatus.PENDING_PAYMENT,
+                savedReservation.getStatus()
+        );
     }
 
     @Test

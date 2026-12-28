@@ -51,12 +51,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
             String email = jwtService.extractEmail(token);
+            System.out.println("JWT email: " + email);
 
             if (email != null &&
                     SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 AppUser user = userRepository.findByEmail(email)
                         .orElse(null);
+
+                System.out.println("User found: " + (user != null));
+
+                if (user != null) {
+                    System.out.println("User role: " + user.getRole());
+                    System.out.println("Token valid: " +
+                            jwtService.isTokenValid(token, user));
+                }
 
                 if (user != null && jwtService.isTokenValid(token, user)) {
 
@@ -79,6 +88,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
         } catch (JwtException | IllegalArgumentException exception) {
+            exception.printStackTrace();
             SecurityContextHolder.clearContext();
         }
 
