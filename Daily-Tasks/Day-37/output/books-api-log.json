@@ -1,0 +1,7 @@
+{
+  "@timestamp": "2026-12-29T10:00:00.000Z",
+  "level": "INFO",
+  "logger_name": "com.example.booksapi.service.BookService",
+  "message": "Fetching all books",
+  "correlationId": "books-test-123"
+}
