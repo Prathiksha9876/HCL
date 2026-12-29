@@ -1,0 +1,12 @@
+{
+  "status": "UP",
+  "components": {
+    "books": {
+      "status": "UP",
+      "details": {
+        "service": "Books API",
+        "catalogue": "Available"
+      }
+    }
+  }
+}
