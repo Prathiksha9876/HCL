@@ -1,0 +1,18 @@
+Sensitive Log Review
+
+Removed from logging:
+- Passwords and password hashes
+- Access tokens and refresh tokens
+- API keys and secrets
+- Authorization and cookie headers
+- Unnecessary personal information
+
+Safe logging practices:
+- Log operation names and non-sensitive record identifiers.
+- Mask email addresses when an email is necessary for support diagnostics.
+- Do not log complete request bodies by default.
+- Do not include exception details in client-facing responses.
+
+Email masking example:
+Original: john@gmail.com
+Masked:   j***@gmail.com
