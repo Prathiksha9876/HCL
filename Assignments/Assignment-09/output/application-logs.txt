@@ -1,0 +1,5 @@
+2026-12-29 10:00:00 INFO  [no-correlation-id] LoggingMonitoringApplication - Logging and Monitoring application started
+2026-12-29 10:01:12 INFO  [books-req-101] BookController - Received request to retrieve a book
+2026-12-29 10:01:12 INFO  [books-req-101] BookService - Searching for book with id=12
+2026-12-29 10:02:05 WARN  [books-req-102] BookService - Book lookup validation failed: Book id must be positive
+2026-12-29 10:03:18 ERROR [books-req-103] BookService - Book lookup failed for id=999
