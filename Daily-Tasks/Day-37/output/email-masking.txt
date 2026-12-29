@@ -1,0 +1,5 @@
+Original Email : john@gmail.com
+Masked Email   : j***@gmail.com
+
+Original Email : alice@yahoo.com
+Masked Email   : a***@yahoo.com
