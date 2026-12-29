@@ -1,0 +1,9 @@
+Request header:
+X-Correlation-ID: books-req-101
+
+Application diagnostic log:
+2026-12-29 10:01:12 INFO [books-req-101] BookController - Received request to retrieve a book
+2026-12-29 10:01:12 INFO [books-req-101] BookService - Searching for book with id=12
+
+Response header:
+X-Correlation-ID: books-req-101
