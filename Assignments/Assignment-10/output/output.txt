@@ -1,0 +1,9 @@
+---- SRP Refactoring ----
+Order stored. Total orders: 1
+Confirmation email sent to: guest@example.com
+
+---- Strategy Pattern and Constructor Injection ----
+Order stored. Total orders: 1
+Price without discount: Rs. 1000.00
+Order stored. Total orders: 2
+Price with 15% discount: Rs. 850.00
