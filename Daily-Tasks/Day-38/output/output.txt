@@ -1,0 +1,9 @@
+---- Single Responsibility Principle ----
+Order saved. Amount: Rs. 2000.0
+Confirmation email sent to: customer@example.com
+
+---- Strategy Design Pattern ----
+Original price: Rs. 1000.00
+No discount: Rs. 1000.00
+10% discount: Rs. 900.00
+20% discount: Rs. 800.00
